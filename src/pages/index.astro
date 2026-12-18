@@ -1,58 +1,105 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import RingMark from "../components/RingMark.astro";
+import { sentient, nosaka, tools, ACCESS_URL } from "../lib/products";
 
-const capabilities = [
-  { label: "Schedule", text: "Meetings, reminders, and follow-ups — handled the moment you say them, not typed into a form." },
-  { label: "Travel", text: "More than flights and a hotel — meals, sightseeing, and every detail in between, planned around how you actually like to travel." },
-  { label: "Memory", text: "Every detail, remembered — so Nosaka already knows exactly what you want, not just what you last told her." },
-];
+// No company tagline on purpose: the page is the products, then the tools.
+// Spec: .mocks/home-c-01.html.
+const posts = (
+  await getCollection("blog", ({ data }) => import.meta.env.DEV || !data.draft)
+)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
 ---
 
 <Layout
-  title="nosaka.ai — Executive assistant"
-  description="Nosaka is a voice-first executive assistant built on AI."
+  title="nosaka.ai"
+  description="Sentient, an open source monitor for AI agents; Nosaka, a voice-first executive assistant; and open source tools for working with coding agents."
 >
   <Header current="home" />
 
   <main>
     <div class="hero-band">
-      <section class="hero wrap">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span>Voice-first &middot; Private beta</p>
-          <h1>An executive assistant, purpose-built — not a general-purpose chatbot.</h1>
-          <p class="sub">Give Nosaka an outcome and she handles everything end to end, shaped to how you like things done, down to the last detail.</p>
-          <div class="cta-row">
-            <a class="btn" href="mailto:hello@nosaka.ai?subject=Early%20access">Request access</a>
-            <span class="cta-note">Currently in private testing.</span>
+      <section class="products wrap">
+        <p class="section-label"><a href="/products">Products</a></p>
+
+        <div class="lead">
+          <div>
+            <span class="tag"><span class="dot"></span>New &middot; {sentient.version}</span>
+            <p class="product-name">{sentient.name}</p>
+            <h1>{sentient.tagline}</h1>
+            <p class="sub">Sentient captures every action an AI agent takes on your machine, from the kernel up, so you can reconstruct exactly what happened. Coding agents today, any agent tomorrow. Open source, and it runs entirely on your machine.</p>
+            <div class="cta-row">
+              <a class="btn" href={sentient.download}>Download Sentient</a>
+              <a class="btn ghost" href={sentient.site}>Learn more</a>
+            </div>
+          </div>
+          <div class="lead-shot">
+            <img src={sentient.shot} alt="Sentient dashboard" width="1522" height="1396" />
           </div>
         </div>
-        <div class="hero-mark">
-          <RingMark frame />
+
+        <div class="product-card">
+          <div>
+            <span class="tag quiet">{nosaka.status}</span>
+            <h2>{nosaka.name}</h2>
+            <p>A voice-first executive assistant. Give Nosaka an outcome and she handles the details, shaped to how you like things done.</p>
+            <div class="links">
+              <a href={ACCESS_URL}>Request access &rarr;</a>
+              <a href={nosaka.about}>About &rarr;</a>
+            </div>
+          </div>
+          <div class="product-art">
+            <RingMark />
+          </div>
         </div>
       </section>
     </div>
 
-    <section class="capabilities wrap" id="about">
-      {capabilities.map((c) => (
-        <div class="cap-row">
-          <div class="cap-label">{c.label}</div>
-          <p class="cap-text">{c.text}</p>
-        </div>
-      ))}
-    </section>
-
-    <section class="access">
+    <section class="block">
       <div class="wrap">
-        <h2>Nosaka is in private testing.</h2>
-        <p>Request access and we'll reach out when there's room.</p>
-        <div class="cta-row">
-          <a class="btn" href="mailto:hello@nosaka.ai?subject=Early%20access">Request access</a>
+        <p class="section-label">Tools</p>
+        <div class="tool-grid">
+          {tools.map((t) => (
+            <div class="tool-card">
+              <span class="kind">{t.kind}</span>
+              <h3>{t.name}</h3>
+              <p>{t.desc}</p>
+              <div class="links">
+                <a href={t.repo}>GitHub &rarr;</a>
+                {t.post && <a href={t.post}>Read the post &rarr;</a>}
+              </div>
+            </div>
+          ))}
         </div>
+        <p class="more"><a href="/open-source">All open source &rarr;</a></p>
       </div>
     </section>
+
+    {posts.length > 0 && (
+      <section class="block">
+        <div class="wrap">
+          <p class="section-label">Latest from the blog</p>
+          <div class="post-list home-posts">
+            {posts.map((post) => (
+              <a class="post-row" href={`/blog/${post.id}/`}>
+                <span class="post-date">
+                  {post.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
+                </span>
+                <div>
+                  <h3 class="post-title">{post.data.title}</h3>
+                  <p class="post-desc">{post.data.description}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+          <p class="more"><a href="/blog">All posts &rarr;</a></p>
+        </div>
+      </section>
+    )}
   </main>
 
   <Footer />

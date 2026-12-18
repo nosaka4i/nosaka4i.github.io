@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import RingMark from "../components/RingMark.astro";
+import { sentient, nosaka, ACCESS_URL } from "../lib/products";
+
+// One block per product, in focus order. Spec: .mocks/products-01.html.
+---
+
+<Layout
+  title="Products — nosaka.ai"
+  description="Sentient, an open source monitor for AI agents, and Nosaka, a voice-first executive assistant."
+>
+  <Header current="products" />
+  <main class="wrap">
+    <div class="page-hero products-hero">
+      <h1>Products</h1>
+      <p class="lede">What we're building. Each one has its own site or page with docs and downloads.</p>
+    </div>
+
+    <article class="product">
+      <div>
+        <span class="tag"><span class="dot"></span>Released &middot; {sentient.version}</span>
+        <h2>{sentient.name}</h2>
+        <p class="tagline">{sentient.tagline}</p>
+        <p class="desc">Captures every action an AI agent takes on your machine, from the kernel up, and lines it up with what the agent said it was doing. Starting with coding agents, built for any agent.</p>
+        <ul>
+          {sentient.points.map((p) => <li>{p}</li>)}
+        </ul>
+        <div class="cta-row">
+          <a class="btn" href={sentient.site}>Visit Sentient &rarr;</a>
+          <a class="btn ghost" href={sentient.docs}>Docs</a>
+        </div>
+      </div>
+      <div><img src={sentient.shot} alt="Sentient dashboard" width="1522" height="1396" /></div>
+    </article>
+
+    <article class="product">
+      <div>
+        <span class="tag quiet">{nosaka.status}</span>
+        <h2>{nosaka.name}</h2>
+        <p class="tagline">{nosaka.tagline}</p>
+        <p class="desc">Voice-first, not a chat app with a microphone attached. Give Nosaka an outcome and she handles the details, shaped to how you like things done.</p>
+        <ul>
+          {nosaka.points.map((p) => <li>{p}</li>)}
+        </ul>
+        <div class="cta-row">
+          <a class="btn ghost" href={nosaka.about}>Learn more &rarr;</a>
+          <a class="btn ghost" href={ACCESS_URL}>Request access</a>
+        </div>
+      </div>
+      <div class="product-art">
+        <RingMark />
+      </div>
+    </article>
+
+    <p class="products-aside">Looking for rly, git-backlog and the other CLI tools? They're on the <a href="/open-source">Open Source</a> page.</p>
+  </main>
+  <Footer />
+</Layout>

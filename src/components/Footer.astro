@@ -1,5 +1,6 @@
 ---
 import RingMark from "./RingMark.astro";
+import { GITHUB_URL } from "../lib/products";
 ---
 
 <footer>
@@ -10,9 +11,11 @@ import RingMark from "./RingMark.astro";
     </div>
     <nav>
       <a href="/">Home</a>
-      <a href="/about">About</a>
-      <a href="/blog">Blog</a>
+      <a href="/products">Products</a>
       <a href="/open-source">Open Source</a>
+      <a href={GITHUB_URL} target="_blank" rel="noopener">GitHub &nearr;</a>
+      <a href="/blog">Blog</a>
+      <a href="/about">About</a>
     </nav>
     <span class="copyright">&copy; 2026 nosaka.ai</span>
   </div>
